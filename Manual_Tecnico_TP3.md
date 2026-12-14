@@ -10,8 +10,14 @@ exportar o conjunto completo e os dois subconjuntos classificados.
 
 Os ficheiros principais do projeto são:
 
-- `src/TP3App.java`: janela, ações do utilizador, atualização das tabelas e
-  coordenação da leitura, manipulação e exportação.
+- `src/app/TP3App.java`: janela Swing, ações do utilizador e atualização das
+  vistas.
+- `src/app/GestorPessoas.java`: estado da aplicação e operações de leitura,
+  manipulação, separação e exportação.
+- `src/app/TabelaPessoasModel.java`: adaptação de `ListaPessoas` às tabelas
+  Swing.
+- `src/app/DialogoPessoa.java` e `src/app/DialogoExportacao.java`: formulários
+  e validação dos dados introduzidos na interface.
 - `lib/TP2-model.jar`: classes `Pessoa`, `ListaPessoas`, `DataNascimento`,
   `Leitura`, `Escrita` e `Genero`, além das listas de nomes usadas na
   classificação.
@@ -20,17 +26,18 @@ Os ficheiros principais do projeto são:
 
 ## 2. Classes e interface
 
-`TP3App` constrói a janela Swing e liga os controlos às operações do modelo.
-Apresenta uma tabela com todos os registos, tabelas separadas para mulheres e
-homens, uma tabela para pessoas não classificadas e vistas filtradas por idade.
-O campo de caminho e o seletor de ficheiros permitem escolher o ficheiro de
-entrada; mensagens de diálogo comunicam validações, erros e confirmações de
-exportação.
+`TP3App` constrói a janela Swing e liga os controlos ao gestor. Apresenta uma
+tabela com todos os registos, tabelas separadas para mulheres e homens, uma
+tabela para pessoas não classificadas e vistas filtradas por idade. O campo de
+caminho e o seletor de ficheiros permitem escolher o ficheiro de entrada.
+`DialogoPessoa` e `DialogoExportacao` tratam da apresentação dos formulários,
+das confirmações e da validação de entrada específica de cada diálogo.
 
-A classe interna `TabelaPessoasModel`, baseada em `AbstractTableModel`, adapta
+`GestorPessoas` concentra o estado corrente e coordena as operações da
+biblioteca TP2. `TabelaPessoasModel`, baseada em `AbstractTableModel`, adapta
 `ListaPessoas` às colunas nome, data de nascimento e número. As tabelas são
-vistas da lista do TP2, não cópias independentes para edição. A aplicação
-atualiza as vistas após inserir ou ordenar registos.
+vistas da lista do TP2, não cópias independentes para edição. A interface
+notifica os modelos de tabela após inserir ou ordenar registos.
 
 As responsabilidades reutilizadas da biblioteca são:
 
@@ -94,8 +101,8 @@ Na raiz do projeto, num terminal PowerShell:
 
 ```powershell
 New-Item -ItemType Directory -Force build\app | Out-Null
-javac --release 8 -encoding UTF-8 -cp lib\TP2-model.jar -d build\app src\TP3App.java
-java -cp "lib\TP2-model.jar;build\app" TP3App
+javac --release 8 -encoding UTF-8 -cp lib\TP2-model.jar -sourcepath src -d build\app src\app\TP3App.java
+java -cp "lib\TP2-model.jar;build\app" app.TP3App
 ```
 
 O JAR deve estar no classpath tanto durante a compilação como durante a
