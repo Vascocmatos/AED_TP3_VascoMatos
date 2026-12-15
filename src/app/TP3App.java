@@ -1,27 +1,7 @@
 package app;
 
-import java.awt.BorderLayout;
-import java.awt.Component;
-import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.io.IOException;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import javax.swing.BorderFactory;
-import javax.swing.Box;
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JFileChooser;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JSplitPane;
-import javax.swing.JTable;
-import javax.swing.JTabbedPane;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
+import java.awt.*;
 
 import Pessoas.Genero;
 import Pessoas.ListaPessoas;
@@ -30,7 +10,7 @@ import Pessoas.Pessoa;
 public class TP3App extends JFrame {
     private final GestorPessoas gestor = new GestorPessoas();
     private final JTextField caminhoFicheiro = new JTextField();
-    private final JLabel estado = new JLabel("Seleciona um ficheiro binário do TP2.");
+    private final JLabel estado = new JLabel("Seleciona um ficheiro binário para carregar os registos.");
     private final TabelaPessoasModel modeloTabela = new TabelaPessoasModel();
     private final TabelaPessoasModel modeloMulheres = new TabelaPessoasModel();
     private final TabelaPessoasModel modeloHomens = new TabelaPessoasModel();
